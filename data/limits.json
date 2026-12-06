@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-11-06",
+  "updated": "2026-12-06",
   "license": "CC BY 4.0, link to the tool page",
   "source": "https://getstackversus.com/limits",
   "tools": [
@@ -11,7 +11,7 @@
       "kind": "AI assistant + coding agent (Claude Code)",
       "url": "https://claude.com",
       "page": "https://getstackversus.com/limits/claude",
-      "metering": "Every plan has usage limits that reset on a rolling five-hour session window; paid plans (Pro, Max, Team, seat-based Enterprise) add weekly limits that reset at a fixed time assigned to the account, and Max plans (and Team premium seats) have a separate weekly limit for Fable. Usage across Claude on web, desktop, mobile, Claude Desktop and Claude Code draws from the same pool. Anthropic publishes no fixed message count: usage depends on conversation length and complexity, attached files, the model, effort level and features used. Anthropic publishes multipliers instead: Pro is at least 5x Free per session, Max is 5x or 20x Pro, Team standard is 1.25x Pro and Team premium is 6.25x Pro. Anthropic may also apply weekly and monthly caps or model/feature limits at its discretion. When a limit is reached, paid users can enable usage credits billed at standard API rates. Usage-based Enterprise seats include no usage allowance; all tokens are billed at API rates.",
+      "metering": "Usage is shared across Claude web, desktop, mobile and Claude Code; there is no fixed message count. Most plans have a rolling five-hour session limit plus a weekly limit (fixed reset time per account); Max/Ultra have a separate weekly Fable limit; verified Ultra accounts have no five-hour limit; Team/Enterprise seats can add usage credits billed at API rates, and Enterprise seats include no usage.",
       "sources": {
         "pricing": {
           "name": "Claude pricing",
@@ -68,7 +68,7 @@
           "limits": [
             {
               "metric": "Session usage",
-              "value": "Free covers everyday questions; limit resets on a rolling five-hour window",
+              "value": "Limited usage every 5 hours and every week; limit resets on a rolling five-hour window",
               "window": "5h",
               "published": false,
               "source": "pricing",
@@ -104,7 +104,7 @@
               "sourceUrl": "https://claude.com/pricing"
             }
           ],
-          "checked": "2026-10-30"
+          "checked": "2026-12-06"
         },
         {
           "id": "pro",
@@ -116,10 +116,12 @@
           "limits": [
             {
               "metric": "Session usage",
-              "value": "More usage than Free every 5 hours; no multiple stated",
+              "value": "At least 5x more usage per 5-hour session than Free (Pro is the 1x baseline for Max/Ultra multiples)",
               "window": "5h",
-              "published": false,
+              "numeric": 5,
+              "published": true,
               "source": "pricing",
+              "note": "Previously 'no multiple stated'.",
               "sourceUrl": "https://claude.com/pricing"
             },
             {
@@ -141,8 +143,8 @@
               "metric": "Claude Code",
               "value": "Included, shares the same limits",
               "published": true,
-              "source": "code",
-              "sourceUrl": "https://support.claude.com/en/articles/11145838-use-claude-code-with-your-pro-or-max-plan"
+              "source": "pricing",
+              "sourceUrl": "https://claude.com/pricing"
             },
             {
               "metric": "Usage credits",
@@ -155,8 +157,8 @@
               "metric": "API credits",
               "value": "Not included",
               "published": true,
-              "source": "apicredits",
-              "sourceUrl": "https://support.claude.com/en/articles/17154008-monthly-api-credits-for-max-and-team-plans"
+              "source": "pro",
+              "sourceUrl": "https://support.claude.com/en/articles/8325606-what-is-the-pro-plan"
             },
             {
               "metric": "Context window",
@@ -166,15 +168,15 @@
               "sourceUrl": "https://claude.com/pricing"
             }
           ],
-          "checked": "2026-10-30"
+          "checked": "2026-12-06"
         },
         {
           "id": "max-5x",
           "name": "Max",
           "priceUsd": 100,
+          "priceNote": "Monthly subscription only; web price, mobile may vary",
           "annualMonthlyUsd": null,
           "unit": "usage allowance",
-          "priceNote": "Monthly subscription only; web price, mobile may vary",
           "limits": [
             {
               "metric": "Session usage",
@@ -189,9 +191,9 @@
               "metric": "Weekly usage",
               "value": "5x the Pro plan's usage every week; separate weekly limit for Fable",
               "window": "7d",
+              "numeric": 5,
               "published": true,
               "source": "max",
-              "numeric": 5,
               "sourceUrl": "https://support.claude.com/en/articles/11049741-what-is-the-max-plan"
             },
             {
@@ -217,14 +219,15 @@
               "numeric": 100,
               "published": true,
               "source": "pricing",
+              "note": "'Not usable in Claude Code or the apps' wording not in saved pages; Claude Platform only is per the quote.",
               "sourceUrl": "https://claude.com/pricing"
             },
             {
               "metric": "Claude Code",
               "value": "Included, shares the same limits",
               "published": true,
-              "source": "code",
-              "sourceUrl": "https://support.claude.com/en/articles/11145838-use-claude-code-with-your-pro-or-max-plan"
+              "source": "pricing",
+              "sourceUrl": "https://claude.com/pricing"
             },
             {
               "metric": "Usage credits",
@@ -241,16 +244,15 @@
               "sourceUrl": "https://claude.com/pricing"
             }
           ],
-          "checked": "2026-10-30",
-          "formerName": "Max 5x"
+          "checked": "2026-12-06"
         },
         {
           "id": "max-20x",
           "name": "Ultra",
           "priceUsd": 200,
+          "priceNote": "Monthly subscription only; web price, mobile may vary",
           "annualMonthlyUsd": null,
           "unit": "usage allowance",
-          "priceNote": "Monthly subscription only; web price, mobile may vary",
           "limits": [
             {
               "metric": "Session usage",
@@ -264,9 +266,9 @@
               "metric": "Weekly usage",
               "value": "10x the Pro plan's usage every week; separate weekly limit for Fable",
               "window": "7d",
+              "numeric": 10,
               "published": true,
               "source": "ultra",
-              "numeric": 10,
               "sourceUrl": "https://support.claude.com/en/articles/17728952"
             },
             {
@@ -298,8 +300,8 @@
               "metric": "Claude Code",
               "value": "Included, shares the same limits",
               "published": true,
-              "source": "code",
-              "sourceUrl": "https://support.claude.com/en/articles/11145838-use-claude-code-with-your-pro-or-max-plan"
+              "source": "pricing",
+              "sourceUrl": "https://claude.com/pricing"
             },
             {
               "metric": "Usage credits",
@@ -316,18 +318,17 @@
               "sourceUrl": "https://claude.com/pricing"
             }
           ],
-          "checked": "2026-10-30",
-          "formerName": "Max 20x"
+          "checked": "2026-12-06"
         },
         {
           "id": "team-standard",
           "name": "Team (standard seat)",
           "priceUsd": 25,
+          "priceNote": "2 to 150 seats; US prices excluding tax",
           "annualMonthlyUsd": 20,
           "perSeat": true,
           "seatNote": "2 to 150 seats",
           "unit": "usage allowance",
-          "priceNote": "2 to 150 seats; US prices excluding tax",
           "limits": [
             {
               "metric": "Session usage",
@@ -350,8 +351,9 @@
               "metric": "Seats",
               "value": "2 to 150 seats",
               "published": true,
-              "source": "pricing",
-              "sourceUrl": "https://claude.com/pricing"
+              "source": "team",
+              "note": "Minimum: 'Team plans require a minimum of two members.'",
+              "sourceUrl": "https://support.claude.com/en/articles/9266767-what-is-the-team-plan"
             },
             {
               "metric": "API credits (team pool cap)",
@@ -382,28 +384,29 @@
               "metric": "Usage credits",
               "value": "Available",
               "published": true,
-              "source": "pricing",
-              "sourceUrl": "https://claude.com/pricing"
+              "source": "team",
+              "sourceUrl": "https://support.claude.com/en/articles/9266767-what-is-the-team-plan"
             },
             {
               "metric": "Context window",
-              "value": "Up to 1M, varies by model (Team help article says 200k)",
+              "value": "200k (Team help article)",
               "published": true,
-              "source": "pricing",
-              "sourceUrl": "https://claude.com/pricing"
+              "source": "team",
+              "note": "Team help article says 200k; the Team tab of the pricing page was not captured.",
+              "sourceUrl": "https://support.claude.com/en/articles/9266767-what-is-the-team-plan"
             }
           ],
-          "checked": "2026-10-30"
+          "checked": "2026-12-06"
         },
         {
           "id": "team-premium",
           "name": "Team (premium seat)",
           "priceUsd": 125,
+          "priceNote": "2 to 150 seats; US prices excluding tax",
           "annualMonthlyUsd": 100,
           "perSeat": true,
           "seatNote": "2 to 150 seats",
           "unit": "usage allowance",
-          "priceNote": "2 to 150 seats; US prices excluding tax",
           "limits": [
             {
               "metric": "Session usage",
@@ -435,8 +438,8 @@
               "metric": "Seats",
               "value": "2 to 150 seats",
               "published": true,
-              "source": "pricing",
-              "sourceUrl": "https://claude.com/pricing"
+              "source": "team",
+              "sourceUrl": "https://support.claude.com/en/articles/9266767-what-is-the-team-plan"
             },
             {
               "metric": "API credits (team pool cap)",
@@ -467,29 +470,29 @@
               "metric": "Usage credits",
               "value": "Available",
               "published": true,
-              "source": "pricing",
-              "sourceUrl": "https://claude.com/pricing"
+              "source": "team",
+              "sourceUrl": "https://support.claude.com/en/articles/9266767-what-is-the-team-plan"
             },
             {
               "metric": "Context window",
-              "value": "Up to 1M, varies by model (Team help article says 200k)",
+              "value": "200k (Team help article)",
               "published": true,
-              "source": "pricing",
-              "sourceUrl": "https://claude.com/pricing"
+              "source": "team",
+              "sourceUrl": "https://support.claude.com/en/articles/9266767-what-is-the-team-plan"
             }
           ],
-          "checked": "2026-10-30"
+          "checked": "2026-12-06"
         },
         {
           "id": "enterprise",
           "name": "Enterprise",
           "priceUsd": null,
-          "annualMonthlyUsd": 20,
-          "perSeat": true,
-          "seatNote": "20-seat minimum, billed annually, plus usage at API rates",
-          "unit": "seat + API usage",
           "priceNote": "Annual billing only; seat fee plus usage at API rates. Self-serve and sales-assisted versions have the same seat price.",
-          "annualNote": "20-seat minimum, billed annually, plus usage at API rates",
+          "annualMonthlyUsd": 20,
+          "annualNote": "Billed annually, plus usage at API rates",
+          "perSeat": true,
+          "seatNote": "Billed annually, plus usage at API rates",
+          "unit": "seat + API usage",
           "limits": [
             {
               "metric": "Usage",
@@ -510,8 +513,8 @@
               "metric": "Claude Code",
               "value": "Included (usage billed at API rates)",
               "published": true,
-              "source": "pricing",
-              "sourceUrl": "https://claude.com/pricing"
+              "source": "enterprisebilling",
+              "sourceUrl": "https://support.claude.com/en/articles/11526368-how-am-i-billed-for-my-enterprise-plan"
             },
             {
               "metric": "API credits",
@@ -535,7 +538,7 @@
               "sourceUrl": "https://claude.com/pricing"
             }
           ],
-          "checked": "2026-10-30"
+          "checked": "2026-12-06"
         }
       ]
     },
@@ -546,7 +549,7 @@
       "kind": "AI assistant + coding agent (Codex)",
       "url": "https://chatgpt.com",
       "page": "https://getstackversus.com/limits/chatgpt",
-      "metering": "Per the vendor, the number of Codex messages depends on the model, task size and complexity, and whether work runs locally or in the cloud. Plus and Standard Business get local-message estimates per five-hour period, given as a range per model; these are \"not fixed message limits\", and the usage dashboard shows current limits and reset times. Cloud tasks may use more of the allowance than local messages. Local messages and cloud chats share the plan's usage allowance, and weekly limits may also apply. Pro plans currently have no five-hour limit. ChatGPT Work shares the same pricing, credits and usage limits as Codex. Fast mode uses included usage at 2.5x (2x on purchased credits). Ultrafast uses 8x (6x on credits). Image generation uses limits about 3-5x faster. After reaching limits, Plus/Pro users and flexible-pricing workspaces can buy credits, which are billed per 1M tokens per model. Enterprise/Edu with flexible pricing have no fixed rate limits.",
+      "metering": "Per the vendor, the number of Codex messages depends on the model, task size and complexity, and whether work runs locally or in the cloud; Plus and Standard Business get local-message estimates per five-hour period that are 'not fixed message limits', Pro has no five-hour limit, weekly limits may apply, and from December 2026 the allowance is shared across ChatGPT and Codex and measured in tokens.",
       "sources": {
         "pricing": {
           "name": "Codex pricing (OpenAI developer docs)",
@@ -611,7 +614,7 @@
               "sourceUrl": "https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan"
             }
           ],
-          "checked": "2026-10-31"
+          "checked": "2026-12-06"
         },
         {
           "id": "go",
@@ -633,6 +636,7 @@
               "value": "Limited",
               "published": false,
               "source": "chatgpt_pricing",
+              "note": "Go column shows 'Limited' in the Codex row of the compare table; the 'Limited Codex access' quote is the Free-plan bullet.",
               "sourceUrl": "https://chatgpt.com/pricing"
             },
             {
@@ -643,7 +647,7 @@
               "sourceUrl": "https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan"
             }
           ],
-          "checked": "2026-10-31"
+          "checked": "2026-12-06"
         },
         {
           "id": "plus",
@@ -652,6 +656,24 @@
           "annualMonthlyUsd": null,
           "unit": "messages per 5 hours",
           "limits": [
+            {
+              "metric": "Codex local messages, GPT-6.2 Astra",
+              "value": "6 to 50 per 5 hours",
+              "window": "5h",
+              "numeric": 50,
+              "published": true,
+              "source": "pricing",
+              "sourceUrl": "https://learn.chatgpt.com/docs/pricing"
+            },
+            {
+              "metric": "Codex local messages, GPT-6.2 Sol",
+              "value": "17 to 180 per 5 hours",
+              "window": "5h",
+              "numeric": 180,
+              "published": true,
+              "source": "pricing",
+              "sourceUrl": "https://learn.chatgpt.com/docs/pricing"
+            },
             {
               "metric": "Codex local messages, GPT-6 Astra",
               "value": "5 to 45 per 5 hours",
@@ -734,7 +756,7 @@
               "sourceUrl": "https://help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-usage-limits"
             }
           ],
-          "checked": "2026-11-01"
+          "checked": "2026-12-06"
         },
         {
           "id": "pro-100",
@@ -763,8 +785,8 @@
               "metric": "Codex Cloud",
               "value": "Included (Pro includes everything in Plus, incl. Codex on the web and cloud-based integrations)",
               "published": true,
-              "source": "pricing",
-              "sourceUrl": "https://learn.chatgpt.com/docs/pricing"
+              "source": "help",
+              "sourceUrl": "https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan"
             },
             {
               "metric": "Extra usage",
@@ -781,7 +803,7 @@
               "sourceUrl": "https://help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-usage-limits"
             }
           ],
-          "checked": "2026-11-01"
+          "checked": "2026-12-06"
         },
         {
           "id": "pro-200",
@@ -810,8 +832,8 @@
               "metric": "Codex Cloud",
               "value": "Included (Pro includes everything in Plus, incl. Codex on the web and cloud-based integrations)",
               "published": true,
-              "source": "pricing",
-              "sourceUrl": "https://learn.chatgpt.com/docs/pricing"
+              "source": "help",
+              "sourceUrl": "https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan"
             },
             {
               "metric": "Extra usage",
@@ -828,7 +850,7 @@
               "sourceUrl": "https://help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-usage-limits"
             }
           ],
-          "checked": "2026-11-01"
+          "checked": "2026-12-06"
         },
         {
           "id": "pro-500",
@@ -857,8 +879,8 @@
               "metric": "Codex Cloud",
               "value": "Included (Pro includes everything in Plus, incl. Codex on the web and cloud-based integrations)",
               "published": true,
-              "source": "pricing",
-              "sourceUrl": "https://learn.chatgpt.com/docs/pricing"
+              "source": "help",
+              "sourceUrl": "https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan"
             },
             {
               "metric": "Extra usage",
@@ -882,18 +904,36 @@
               "sourceUrl": "https://help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-usage-limits"
             }
           ],
-          "checked": "2026-11-01"
+          "checked": "2026-12-06"
         },
         {
           "id": "business",
           "name": "Business",
           "priceUsd": 25,
+          "priceNote": "Per user per month when billed monthly; 2+ users",
           "annualMonthlyUsd": 20,
+          "annualNote": "Per user per month, billed annually; 2+ users",
           "perSeat": true,
           "unit": "messages per 5 hours",
-          "priceNote": "Per user per month when billed monthly; 2+ users",
-          "annualNote": "Per user per month, billed annually; 2+ users",
           "limits": [
+            {
+              "metric": "Codex local messages, GPT-6.2 Astra",
+              "value": "6 to 50 per 5 hours",
+              "window": "5h",
+              "numeric": 50,
+              "published": true,
+              "source": "pricing",
+              "sourceUrl": "https://learn.chatgpt.com/docs/pricing"
+            },
+            {
+              "metric": "Codex local messages, GPT-6.2 Sol",
+              "value": "17 to 180 per 5 hours",
+              "window": "5h",
+              "numeric": 180,
+              "published": true,
+              "source": "pricing",
+              "sourceUrl": "https://learn.chatgpt.com/docs/pricing"
+            },
             {
               "metric": "Codex local messages, GPT-6 Astra",
               "value": "5 to 45 per 5 hours",
@@ -951,8 +991,9 @@
               "metric": "Codex Cloud",
               "value": "Included (larger virtual machines for cloud chats)",
               "published": true,
-              "source": "pricing",
-              "sourceUrl": "https://learn.chatgpt.com/docs/pricing"
+              "source": "help",
+              "note": "Cloud availability confirmed; 'larger virtual machines' wording not in saved pages.",
+              "sourceUrl": "https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan"
             },
             {
               "metric": "Extra usage",
@@ -962,6 +1003,13 @@
               "sourceUrl": "https://learn.chatgpt.com/docs/pricing"
             },
             {
+              "metric": "Promotion to Dec 31, 2026",
+              "value": "2x included usage and fast mode for all seats if signed up by Dec 7",
+              "published": true,
+              "source": "chatgpt_pricing",
+              "sourceUrl": "https://chatgpt.com/pricing"
+            },
+            {
               "metric": "Shared allowance from December 2026",
               "value": "Starting in December, usage allowance is shared across ChatGPT and Codex and measured in tokens; Instant chat does not draw from it. OpenAI expects most users won't wait for a reset more often than now.",
               "published": true,
@@ -969,7 +1017,7 @@
               "sourceUrl": "https://help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-usage-limits"
             }
           ],
-          "checked": "2026-11-01"
+          "checked": "2026-12-06"
         },
         {
           "id": "business-codex",
@@ -987,15 +1035,15 @@
               "sourceUrl": "https://chatgpt.com/pricing"
             }
           ],
-          "checked": "2026-10-31"
+          "checked": "2026-12-06"
         },
         {
           "id": "enterprise",
           "name": "Enterprise & Edu",
           "priceUsd": null,
+          "priceNote": "Custom pricing; contact sales",
           "annualMonthlyUsd": null,
           "unit": "credits",
-          "priceNote": "Custom pricing; contact sales",
           "limits": [
             {
               "metric": "Rate limits (flexible pricing)",
@@ -1012,7 +1060,7 @@
               "sourceUrl": "https://learn.chatgpt.com/docs/pricing"
             }
           ],
-          "checked": "2026-10-31"
+          "checked": "2026-12-06"
         }
       ]
     },
@@ -1023,7 +1071,7 @@
       "kind": "AI code editor",
       "url": "https://cursor.com",
       "page": "https://getstackversus.com/limits/cursor",
-      "metering": "Cursor is sold as part of The X Subscription (Grok, Cursor and X). Every paid plan includes one weekly pool of usage for Cursor models (Grok 4.7, Grok 4.6, Grok 4.5 and Composer 2.5), shared across Agent in the editor, CLI, Cloud Agents, Grok Bot and the Grok apps; different models draw from the pool at different rates and unused usage does not roll over. Tiers are expressed as multiples of the Plus pool (Plus = Base, Premium 4x, Super 15x, Ultra 50x); Cursor publishes no request or credit counts. Third-party models (Claude, GPT, Gemini) are not in the pool: on Premium and above they are billed at API list price from the first request out of prepaid credit; Free and Plus cannot use them. Prepaid credit (manual top-ups or Auto Top-up) also pays for Cursor-model usage beyond the weekly pool at the same per-model rates; credit expires 365 days after purchase and a monthly additional usage limit can cap spend. Teams and Enterprise pay an extra Cursor Token Rate of $0.25 per million tokens on eligible third-party requests (including BYOK). Grok API usage is billed separately and does not draw from the pool.",
+      "metering": "Cursor is sold as part of The X Subscription (Grok, Cursor and X). Every paid plan includes one weekly pool of usage for first-party models (Grok 4.7, Grok 4.6, Grok 4.5 and Composer 2.5); tiers are multiples of the Plus pool (Premium 4x, Super 15x, Ultra 50x) and no request or credit counts are published. Third-party models (Claude, GPT, Gemini) are not in the pool: on Premium and above they are billed at API list price from prepaid credit; Free and Plus cannot use them. Teams and Enterprise pay an extra $0.25 per million tokens Token Rate on eligible third-party requests.",
       "sources": {
         "pricing": {
           "name": "Cursor pricing",
@@ -1067,8 +1115,8 @@
               "value": "Limited agent requests; Limited Chat requests",
               "window": "7d",
               "published": false,
-              "source": "pricing",
-              "sourceUrl": "https://cursor.com/pricing"
+              "source": "models_pricing",
+              "sourceUrl": "https://cursor.com/docs/models-and-pricing"
             },
             {
               "metric": "Third-party models",
@@ -1078,30 +1126,31 @@
               "sourceUrl": "https://cursor.com/docs/models-and-pricing"
             }
           ],
-          "checked": "2026-10-30"
+          "checked": "2026-12-06"
         },
         {
           "id": "plus",
           "name": "Plus",
           "priceUsd": 8,
           "annualMonthlyUsd": 6.67,
-          "unit": "usage pool",
           "annualNote": "$80/yr (per-month figure derived by dividing by 12)",
+          "unit": "usage pool",
           "limits": [
             {
               "metric": "AI usage",
               "value": "Base (shared AI usage pool across Cursor and Grok, refreshes weekly)",
               "window": "7d",
               "published": false,
-              "source": "models_pricing",
-              "sourceUrl": "https://cursor.com/docs/models-and-pricing"
+              "source": "help_pricing",
+              "sourceUrl": "https://cursor.com/help/account-and-billing/pricing"
             },
             {
               "metric": "Models",
               "value": "Only Grok models are available on this plan",
               "published": true,
-              "source": "pricing",
-              "sourceUrl": "https://cursor.com/pricing"
+              "source": "models_pricing",
+              "note": "Cursor first-party models only (Grok 4.7/4.6/4.5, Composer 2.5).",
+              "sourceUrl": "https://cursor.com/docs/models-and-pricing"
             },
             {
               "metric": "Model settings",
@@ -1115,19 +1164,19 @@
               "value": "$80/yr",
               "numeric": 80,
               "published": true,
-              "source": "models_pricing",
-              "sourceUrl": "https://cursor.com/docs/models-and-pricing"
+              "source": "help_pricing",
+              "sourceUrl": "https://cursor.com/help/account-and-billing/pricing"
             }
           ],
-          "checked": "2026-10-30"
+          "checked": "2026-12-06"
         },
         {
           "id": "premium",
           "name": "Premium",
           "priceUsd": 30,
           "annualMonthlyUsd": 25,
-          "unit": "usage pool",
           "annualNote": "$300/yr (per-month figure derived by dividing by 12)",
+          "unit": "usage pool",
           "limits": [
             {
               "metric": "AI usage",
@@ -1135,34 +1184,34 @@
               "window": "7d",
               "numeric": 4,
               "published": true,
-              "source": "pricing",
-              "sourceUrl": "https://cursor.com/pricing"
+              "source": "models_pricing",
+              "sourceUrl": "https://cursor.com/docs/models-and-pricing"
             },
             {
               "metric": "Third-party models",
               "value": "API list price, from prepaid credit",
               "published": true,
-              "source": "models_pricing",
-              "sourceUrl": "https://cursor.com/docs/models-and-pricing"
+              "source": "help_pricing",
+              "sourceUrl": "https://cursor.com/help/account-and-billing/pricing"
             },
             {
               "metric": "Annual price",
               "value": "$300/yr",
               "numeric": 300,
               "published": true,
-              "source": "models_pricing",
-              "sourceUrl": "https://cursor.com/docs/models-and-pricing"
+              "source": "help_pricing",
+              "sourceUrl": "https://cursor.com/help/account-and-billing/pricing"
             }
           ],
-          "checked": "2026-10-30"
+          "checked": "2026-12-06"
         },
         {
           "id": "super",
           "name": "Super",
           "priceUsd": 100,
           "annualMonthlyUsd": 83.33,
-          "unit": "usage pool",
           "annualNote": "$1,000/yr (per-month figure derived by dividing by 12)",
+          "unit": "usage pool",
           "limits": [
             {
               "metric": "AI usage",
@@ -1170,34 +1219,34 @@
               "window": "7d",
               "numeric": 15,
               "published": true,
-              "source": "pricing",
-              "sourceUrl": "https://cursor.com/pricing"
+              "source": "models_pricing",
+              "sourceUrl": "https://cursor.com/docs/models-and-pricing"
             },
             {
               "metric": "Third-party models",
               "value": "API list price, from prepaid credit",
               "published": true,
-              "source": "models_pricing",
-              "sourceUrl": "https://cursor.com/docs/models-and-pricing"
+              "source": "help_pricing",
+              "sourceUrl": "https://cursor.com/help/account-and-billing/pricing"
             },
             {
               "metric": "Annual price",
               "value": "$1,000/yr",
               "numeric": 1000,
               "published": true,
-              "source": "models_pricing",
-              "sourceUrl": "https://cursor.com/docs/models-and-pricing"
+              "source": "help_pricing",
+              "sourceUrl": "https://cursor.com/help/account-and-billing/pricing"
             }
           ],
-          "checked": "2026-10-30"
+          "checked": "2026-12-06"
         },
         {
           "id": "ultra",
           "name": "Ultra",
           "priceUsd": 200,
           "annualMonthlyUsd": 166.67,
-          "unit": "usage pool",
           "annualNote": "$2,000/yr (per-month figure derived by dividing by 12)",
+          "unit": "usage pool",
           "limits": [
             {
               "metric": "AI usage",
@@ -1205,26 +1254,26 @@
               "window": "7d",
               "numeric": 50,
               "published": true,
-              "source": "pricing",
-              "sourceUrl": "https://cursor.com/pricing"
+              "source": "models_pricing",
+              "sourceUrl": "https://cursor.com/docs/models-and-pricing"
             },
             {
               "metric": "Third-party models",
               "value": "API list price, from prepaid credit",
               "published": true,
-              "source": "models_pricing",
-              "sourceUrl": "https://cursor.com/docs/models-and-pricing"
+              "source": "help_pricing",
+              "sourceUrl": "https://cursor.com/help/account-and-billing/pricing"
             },
             {
               "metric": "Annual price",
               "value": "$2,000/yr",
               "numeric": 2000,
               "published": true,
-              "source": "models_pricing",
-              "sourceUrl": "https://cursor.com/docs/models-and-pricing"
+              "source": "help_pricing",
+              "sourceUrl": "https://cursor.com/help/account-and-billing/pricing"
             }
           ],
-          "checked": "2026-10-30"
+          "checked": "2026-12-06"
         },
         {
           "id": "teams",
@@ -1240,8 +1289,8 @@
               "value": "Matches the seat's tier (4-50x Plus)",
               "window": "7d",
               "published": true,
-              "source": "pricing",
-              "sourceUrl": "https://cursor.com/pricing"
+              "source": "help_pricing",
+              "sourceUrl": "https://cursor.com/help/account-and-billing/pricing"
             },
             {
               "metric": "Third-party models",
@@ -1259,15 +1308,15 @@
               "sourceUrl": "https://cursor.com/docs/models-and-pricing"
             }
           ],
-          "checked": "2026-10-30"
+          "checked": "2026-12-06"
         },
         {
           "id": "enterprise",
           "name": "Enterprise",
           "priceUsd": null,
+          "priceNote": "Custom; contact sales",
           "annualMonthlyUsd": null,
           "unit": "usage pool",
-          "priceNote": "Custom; contact sales",
           "limits": [
             {
               "metric": "AI usage",
@@ -1285,7 +1334,7 @@
               "sourceUrl": "https://cursor.com/docs/models-and-pricing"
             }
           ],
-          "checked": "2026-10-30"
+          "checked": "2026-12-06"
         }
       ]
     },
@@ -1296,7 +1345,7 @@
       "kind": "AI coding assistant + cloud agent",
       "url": "https://github.com/features/copilot",
       "page": "https://getstackversus.com/limits/github-copilot",
-      "metering": "Copilot usage is measured in GitHub AI Credits (1 AI credit = $0.01 USD). Each interaction's cost depends on the model and on the input, output and cached tokens used. Copilot Chat, Copilot CLI, Copilot cloud agent, Copilot Spaces, Spark and third-party coding agents use credits. Code completions and next edit suggestions do not use credits and are unlimited on paid plans. Paid individual plans (Pro, Pro+, Max) include base credits matching the subscription price plus a variable flex allotment. Base credits are used first, and the flex allotment 'may change over time'. Copilot Free and Copilot Student include an unpublished allowance with auto model selection only. Copilot Business and Enterprise seats add a per-user monthly allowance to a shared organization/enterprise pool. Usage beyond the pool costs $0.01 per credit, and paid extra usage is enabled by default. Copilot access (eligible enterprises) has no included allowance and is metered from first use. Included credits do not roll over and reset at 00:00:00 UTC on the 1st of each calendar month. Additional usage budgets are set in USD and 'may be capped'. Paid plans get a 10% discount on model costs when using auto model selection. Copilot Pro and Pro+ subscribers on an existing annual plan who stayed on legacy billing after June 1, 2026 continue on premium requests.",
+      "metering": "Copilot usage is measured in GitHub AI Credits (1 AI credit = $0.01 USD). Paid individual plans (Pro, Pro+, Max) include base credits matching the subscription price plus a variable flex allotment; base credits are used first. Code completions and next edit suggestions do not use credits. Copilot Free and Student include an unpublished credit allowance with auto model selection only. Business and Enterprise seats add a per-user monthly allowance to a shared pool; usage beyond costs $0.01 per credit. Included credits do not roll over and reset at 00:00:00 UTC on the 1st of each month. Paid plans get a 10% model-cost discount with auto model selection, and 30% off Copilot Fusion usage through December 31, 2026. Pro and Pro+ annual subscribers who stayed on legacy billing continue on premium requests.",
       "sources": {
         "plans": {
           "name": "Copilot plans",
@@ -1371,7 +1420,7 @@
               "sourceUrl": "https://github.com/features/copilot/plans"
             }
           ],
-          "checked": "2026-10-30"
+          "checked": "2026-12-06"
         },
         {
           "id": "student",
@@ -1400,8 +1449,8 @@
               "metric": "Models",
               "value": "Auto model selection only",
               "published": true,
-              "source": "billing",
-              "sourceUrl": "https://docs.github.com/en/copilot/concepts/billing-and-usage/individuals/billing"
+              "source": "docs_plans",
+              "sourceUrl": "https://docs.github.com/en/copilot/get-started/plans"
             },
             {
               "metric": "Agents",
@@ -1411,15 +1460,15 @@
               "sourceUrl": "https://docs.github.com/en/copilot/get-started/plans"
             }
           ],
-          "checked": "2026-10-30"
+          "checked": "2026-12-06"
         },
         {
           "id": "pro",
           "name": "Pro",
           "priceUsd": 10,
+          "priceNote": "Docs: \"$10 USD per month (free for some users)\"; verified teachers and maintainers of popular open source projects may qualify for free access",
           "annualMonthlyUsd": null,
           "unit": "AI credits per month",
-          "priceNote": "Docs: \"$10 USD per month (free for some users)\"; verified teachers and maintainers of popular open source projects may qualify for free access",
           "limits": [
             {
               "metric": "AI credits",
@@ -1434,8 +1483,8 @@
               "metric": "Code completions",
               "value": "Unlimited",
               "published": true,
-              "source": "plans",
-              "sourceUrl": "https://github.com/features/copilot/plans"
+              "source": "billing",
+              "sourceUrl": "https://docs.github.com/en/copilot/concepts/billing-and-usage/individuals/billing"
             },
             {
               "metric": "Extra usage",
@@ -1455,13 +1504,13 @@
               "metric": "Legacy annual plan",
               "value": "300 premium requests per month, $0.04 per extra request",
               "window": "month",
-              "numeric": 300,
               "published": true,
               "source": "legacy",
+              "note": "Table columns are Pro, Pro+: 300 and 1500.",
               "sourceUrl": "https://docs.github.com/en/copilot/concepts/billing/copilot-requests"
             }
           ],
-          "checked": "2026-10-30"
+          "checked": "2026-12-06"
         },
         {
           "id": "pro-plus",
@@ -1483,8 +1532,8 @@
               "metric": "Code completions",
               "value": "Unlimited",
               "published": true,
-              "source": "plans",
-              "sourceUrl": "https://github.com/features/copilot/plans"
+              "source": "billing",
+              "sourceUrl": "https://docs.github.com/en/copilot/concepts/billing-and-usage/individuals/billing"
             },
             {
               "metric": "Extra usage",
@@ -1502,15 +1551,15 @@
             },
             {
               "metric": "Legacy annual plan",
-              "value": "1,500 premium requests per month, $0.04 per extra request",
+              "value": "1500 premium requests per month, $0.04 per extra request",
               "window": "month",
-              "numeric": 1500,
               "published": true,
               "source": "legacy",
+              "note": "Table columns are Pro, Pro+: 300 and 1500.",
               "sourceUrl": "https://docs.github.com/en/copilot/concepts/billing/copilot-requests"
             }
           ],
-          "checked": "2026-10-30"
+          "checked": "2026-12-06"
         },
         {
           "id": "max",
@@ -1532,8 +1581,8 @@
               "metric": "Code completions",
               "value": "Unlimited",
               "published": true,
-              "source": "plans",
-              "sourceUrl": "https://github.com/features/copilot/plans"
+              "source": "billing",
+              "sourceUrl": "https://docs.github.com/en/copilot/concepts/billing-and-usage/individuals/billing"
             },
             {
               "metric": "Extra usage",
@@ -1544,13 +1593,23 @@
             },
             {
               "metric": "Auto model discount",
-              "value": "10% for paid plans; Max had 30% through October 28, 2026 (now expired, page not yet updated)",
+              "value": "10% discount on model costs with auto model selection (Max no longer has a separate 30%); 30% off Copilot Fusion usage on paid plans through Dec 31, 2026",
+              "numeric": 10,
+              "published": true,
+              "source": "billing",
+              "note": "30% Fusion discount quote: 'Through December 31, 2026, users on paid Copilot plans receive a 30% discount on model costs when using Copilot Fusion.'",
+              "sourceUrl": "https://docs.github.com/en/copilot/concepts/billing-and-usage/individuals/billing"
+            },
+            {
+              "metric": "Copilot Fusion discount",
+              "value": "30% discount on model costs through December 31, 2026 (paid plans)",
+              "numeric": 30,
               "published": true,
               "source": "billing",
               "sourceUrl": "https://docs.github.com/en/copilot/concepts/billing-and-usage/individuals/billing"
             }
           ],
-          "checked": "2026-10-30"
+          "checked": "2026-12-06"
         },
         {
           "id": "business",
@@ -1566,15 +1625,16 @@
               "window": "month",
               "numeric": 1900,
               "published": true,
-              "source": "org_billing",
-              "sourceUrl": "https://docs.github.com/en/copilot/concepts/billing-and-usage/organizations-and-enterprises/billing"
+              "source": "docs_plans",
+              "sourceUrl": "https://docs.github.com/en/copilot/get-started/plans"
             },
             {
               "metric": "Extra usage",
               "value": "$0.01 per AI credit beyond the pool; paid usage enabled by default, admins can disable it; may be capped",
+              "numeric": 0.01,
               "published": true,
-              "source": "docs_plans",
-              "sourceUrl": "https://docs.github.com/en/copilot/get-started/plans"
+              "source": "org_billing",
+              "sourceUrl": "https://docs.github.com/en/copilot/concepts/billing-and-usage/organizations-and-enterprises/billing"
             },
             {
               "metric": "Code completions",
@@ -1584,7 +1644,7 @@
               "sourceUrl": "https://docs.github.com/en/copilot/get-started/plans"
             }
           ],
-          "checked": "2026-10-30"
+          "checked": "2026-12-06"
         },
         {
           "id": "enterprise",
@@ -1600,15 +1660,16 @@
               "window": "month",
               "numeric": 3900,
               "published": true,
-              "source": "org_billing",
-              "sourceUrl": "https://docs.github.com/en/copilot/concepts/billing-and-usage/organizations-and-enterprises/billing"
+              "source": "docs_plans",
+              "sourceUrl": "https://docs.github.com/en/copilot/get-started/plans"
             },
             {
               "metric": "Extra usage",
               "value": "$0.01 per AI credit beyond the pool; paid usage enabled by default, admins can disable it; may be capped",
+              "numeric": 0.01,
               "published": true,
-              "source": "docs_plans",
-              "sourceUrl": "https://docs.github.com/en/copilot/get-started/plans"
+              "source": "org_billing",
+              "sourceUrl": "https://docs.github.com/en/copilot/concepts/billing-and-usage/organizations-and-enterprises/billing"
             },
             {
               "metric": "Code completions",
@@ -1618,7 +1679,7 @@
               "sourceUrl": "https://docs.github.com/en/copilot/get-started/plans"
             }
           ],
-          "checked": "2026-10-30"
+          "checked": "2026-12-06"
         },
         {
           "id": "copilot-access",
@@ -1632,7 +1693,6 @@
             {
               "metric": "AI credits",
               "value": "No included allowance; metered usage billed from first use",
-              "numeric": 0,
               "published": true,
               "source": "docs_plans",
               "sourceUrl": "https://docs.github.com/en/copilot/get-started/plans"
@@ -1648,11 +1708,11 @@
               "metric": "Code completions",
               "value": "Unlimited; no credits used",
               "published": true,
-              "source": "org_billing",
-              "sourceUrl": "https://docs.github.com/en/copilot/concepts/billing-and-usage/organizations-and-enterprises/billing"
+              "source": "docs_plans",
+              "sourceUrl": "https://docs.github.com/en/copilot/get-started/plans"
             }
           ],
-          "checked": "2026-10-30"
+          "checked": "2026-12-06"
         }
       ]
     },
@@ -1663,7 +1723,7 @@
       "kind": "AI assistant + coding agent (Antigravity, Antigravity CLI)",
       "url": "https://gemini.google/subscriptions/",
       "page": "https://getstackversus.com/limits/google-ai",
-      "metering": "In the Gemini app, Google meters compute used instead of daily prompts. Usage limits 'factor in the complexity of your prompt, the features you use, and the length of your chat. Your limit refreshes every 5 hours until you reach your weekly limit.' If you hit the cap on the biggest models, you are moved to smaller models. Media generation, Deep Research, the Pro model and Extended thinking/Deep Think use up the limit faster, and so do higher effort levels. Tiers are multiples: Plus is 2x and Pro 4x the 'standard' (no-plan) limit, and Ultra is 5x or 20x Pro. No prompt counts are published. Google Antigravity (app, IDE extensions and CLI) has its own agent quota that 'correlate[s] with the amount of work done by the agent'. Pro and Ultra get a quota refreshed every five hours up to a weekly rate limit; users without Pro or Ultra get a quota refreshed weekly. No figures are published. Pro and Ultra subscribers can buy AI credits for overage in Antigravity and Flow, and the subscriptions page now says credits can also extend Gemini app limits. Since June 18, 2026, Gemini CLI has been replaced by Antigravity CLI for unpaid and Google One users, so the old Gemini CLI daily request counts no longer apply to these plans.",
+      "metering": "Gemini app limits are compute-based (prompt complexity, features used, chat length) and refresh every 5 hours until a weekly limit is reached; Antigravity quota is a baseline per plan refreshed weekly (Free/Plus) or every five hours (Pro/Ultra), correlated with the amount of work the agent does; Pro/Ultra can buy AI credits for overage.",
       "sources": {
         "subs": {
           "name": "Google AI subscriptions (US)",
@@ -1747,7 +1807,7 @@
               "sourceUrl": "https://gemini.google/us/subscriptions/?hl=en"
             }
           ],
-          "checked": "2026-10-30"
+          "checked": "2026-12-06"
         },
         {
           "id": "ai-plus",
@@ -1798,7 +1858,7 @@
               "sourceUrl": "https://gemini.google/us/subscriptions/?hl=en"
             }
           ],
-          "checked": "2026-10-30"
+          "checked": "2026-12-06"
         },
         {
           "id": "ai-pro",
@@ -1818,10 +1878,11 @@
             },
             {
               "metric": "Antigravity",
-              "value": "Entry rate limits to the agent model; 'A high, generous quota, refreshed every five hours until the weekly limit is reached'",
+              "value": "'A high, generous quota, refreshed every five hours until the weekly limit is reached' plus a higher weekly rate limit",
               "window": "5h",
               "published": false,
               "source": "agplans",
+              "note": "Old record said 'Entry rate limits to the agent model'; that phrase is not in the saved pages.",
               "sourceUrl": "https://antigravity.google/docs/plans"
             },
             {
@@ -1857,7 +1918,7 @@
               "sourceUrl": "https://gemini.google/us/subscriptions/?hl=en"
             }
           ],
-          "checked": "2026-10-30"
+          "checked": "2026-12-06"
         },
         {
           "id": "ai-ultra-5x",
@@ -1877,7 +1938,7 @@
             },
             {
               "metric": "Antigravity",
-              "value": "5x the Pro limit; 'Higher rate limits to agent model'; quota refreshed every five hours",
+              "value": "5x the Pro limit; quota refreshed every five hours",
               "window": "5h",
               "numeric": 5,
               "published": true,
@@ -1917,7 +1978,7 @@
               "sourceUrl": "https://blog.google/products-and-platforms/products/google-one/google-ai-subscriptions/"
             }
           ],
-          "checked": "2026-10-30"
+          "checked": "2026-12-06"
         },
         {
           "id": "ai-ultra-20x",
@@ -1932,12 +1993,12 @@
               "window": "5h",
               "numeric": 20,
               "published": true,
-              "source": "subs",
-              "sourceUrl": "https://gemini.google/us/subscriptions/?hl=en"
+              "source": "help",
+              "sourceUrl": "https://support.google.com/gemini/answer/17004136"
             },
             {
               "metric": "Antigravity",
-              "value": "20x the Pro limit; 'Highest rate limits to agent model'; quota refreshed every five hours",
+              "value": "20x the Pro limit; 'The highest, most generous quota, refreshed every five hours'",
               "window": "5h",
               "numeric": 20,
               "published": true,
@@ -1976,7 +2037,7 @@
               "sourceUrl": "https://gemini.google/us/subscriptions/?hl=en"
             }
           ],
-          "checked": "2026-10-30"
+          "checked": "2026-12-06"
         }
       ]
     },
@@ -1987,7 +2048,7 @@
       "kind": "AI code editor + cloud agent",
       "url": "https://devin.ai",
       "page": "https://getstackversus.com/limits/devin",
-      "metering": "Each paid plan comes with a usage allowance that refreshes automatically on a daily and weekly basis. Cost per message varies by model, task size and complexity, and reasoning required. If a paid user goes beyond included usage, extra usage can be purchased and is consumed at API pricing. Cognition publishes no credit, request or message counts for any plan.",
+      "metering": "Pro and Max include a usage allowance that refreshes automatically (daily and weekly on Pro, weekly on Max). Teams has no per-member allowance: every member's usage draws from the team's shared on-demand credits. Cost per message varies by model, task size and complexity, and reasoning required. Beyond the allowance, extra usage is on-demand credits consumed at API pricing. Cognition publishes no credit, request or message counts.",
       "sources": {
         "pricing": {
           "name": "Devin pricing (windsurf.com/pricing redirects here)",
@@ -2018,7 +2079,7 @@
               "sourceUrl": "https://devin.ai/pricing"
             }
           ],
-          "checked": "2026-10-30"
+          "checked": "2026-12-06"
         },
         {
           "id": "pro",
@@ -2029,7 +2090,7 @@
           "limits": [
             {
               "metric": "Agent usage",
-              "value": "Increased quotas, including access to frontier models from OpenAI, Claude, Gemini, and SpaceXAI, plus leading open source models; full model availability; refreshed daily and weekly",
+              "value": "Usage allowance refreshed daily and weekly; increased quotas vs Free; no numbers published",
               "window": "7d",
               "published": false,
               "source": "pricing",
@@ -2057,7 +2118,7 @@
               "sourceUrl": "https://devin.ai/pricing"
             }
           ],
-          "checked": "2026-10-30"
+          "checked": "2026-12-06"
         },
         {
           "id": "max",
@@ -2068,7 +2129,7 @@
           "limits": [
             {
               "metric": "Agent usage",
-              "value": "Significantly higher quotas than Pro",
+              "value": "Significantly higher quotas than Pro; allowance refreshes weekly",
               "window": "7d",
               "published": false,
               "source": "pricing",
@@ -2082,43 +2143,50 @@
               "sourceUrl": "https://devin.ai/pricing"
             }
           ],
-          "checked": "2026-10-30"
+          "checked": "2026-12-06"
         },
         {
           "id": "teams",
           "name": "Teams",
-          "priceUsd": 40,
+          "priceUsd": 80,
           "priceNote": "$80/month for the team plan plus $40/month per full dev seat, up to 200 users",
           "annualMonthlyUsd": null,
           "perSeat": true,
-          "unit": "usage allowance",
+          "unit": "flat per team (up to 100 members)",
           "limits": [
             {
               "metric": "Agent usage",
-              "value": "Everything in Pro; each full user includes their own generous quota and access to Devin Desktop",
-              "window": "7d",
+              "value": "No per-member allowance; all usage draws from the team's shared on-demand credits",
               "published": false,
               "source": "pricing",
               "sourceUrl": "https://devin.ai/pricing"
             },
             {
               "metric": "Members",
-              "value": "Up to 200 users",
-              "numeric": 200,
+              "value": "Up to 100 users",
+              "numeric": 100,
+              "published": true,
+              "source": "pricing",
+              "sourceUrl": "https://devin.ai/pricing"
+            },
+            {
+              "metric": "Cost controls",
+              "value": "Up to 3 usage tiers per member",
+              "numeric": 3,
               "published": true,
               "source": "pricing",
               "sourceUrl": "https://devin.ai/pricing"
             }
           ],
-          "checked": "2026-10-30"
+          "checked": "2026-12-06"
         },
         {
           "id": "enterprise",
           "name": "Enterprise",
           "priceUsd": null,
+          "priceNote": "Contact sales",
           "annualMonthlyUsd": null,
           "unit": "usage allowance",
-          "priceNote": "Contact sales",
           "limits": [
             {
               "metric": "Agent usage",
@@ -2135,7 +2203,7 @@
               "sourceUrl": "https://devin.ai/pricing"
             }
           ],
-          "checked": "2026-10-30"
+          "checked": "2026-12-06"
         }
       ]
     },
@@ -2146,7 +2214,7 @@
       "kind": "AI app builder (Replit Agent)",
       "url": "https://replit.com",
       "page": "https://getstackversus.com/limits/replit",
-      "metering": "Replit AI features use usage-based billing. All subscribers get one-time free Agent checkpoints. Core subscribers get monthly credits, and Pro subscribers get tiered monthly credits that roll over for two months. These credits cover Agent and other Replit cloud services such as published apps, storage, databases, network transfer and Replit AI Integrations. Free Mode covers no-cost everyday Agent work for Core and Pro within an allowance that refreshes every five hours. Starter has a daily cap. Paid modes (Power, Max, and Auto inside them) use effort-based pricing: Agent charges one checkpoint per request, priced by complexity, and asks for confirmation before paid work starts. Third-party APIs that Agent uses are billed at the provider's public API rate from Replit credits. Core and Pro can buy credit packs ($100, $300 for $290, $500 for $480, $1,000 for $950), which expire after six months and do not roll over. Starter gets daily Agent credits up to a monthly cap, plus monthly credits for cloud usage.",
+      "metering": "Replit AI features use usage-based billing: Core gets monthly credits, Pro gets tiered monthly credits that roll over for two months; Free Mode covers no-cost everyday work within an allowance that refreshes every five hours (Core and Pro); paid modes (Power, Max) use effort-based pricing with one checkpoint per request; third-party APIs are billed at the provider's public API rate from credits; top-up credits expire six months after purchase and do not roll over.",
       "sources": {
         "pricing": {
           "name": "Replit pricing",
@@ -2182,9 +2250,9 @@
           "id": "starter",
           "name": "Starter",
           "priceUsd": 0,
+          "priceNote": "Not listed on the pricing page; the price comes from the Starter plan docs.",
           "annualMonthlyUsd": null,
           "unit": "credits",
-          "priceNote": "Not listed on the pricing page; the price comes from the Starter plan docs.",
           "limits": [
             {
               "metric": "Agent credits",
@@ -2196,11 +2264,10 @@
             },
             {
               "metric": "Free Mode",
-              "value": "Free Mode with a daily cap; no amount stated",
-              "window": "day",
+              "value": "Limited Free Mode allowance; no amount stated",
               "published": false,
-              "source": "ai",
-              "sourceUrl": "https://docs.replit.com/billing/ai-billing"
+              "source": "starter",
+              "sourceUrl": "https://docs.replit.com/billing/plans/starter-plan"
             },
             {
               "metric": "Cloud usage credits",
@@ -2223,28 +2290,28 @@
               "value": "0",
               "numeric": 0,
               "published": true,
-              "source": "ai",
-              "sourceUrl": "https://docs.replit.com/billing/ai-billing"
+              "source": "core",
+              "sourceUrl": "https://docs.replit.com/billing/plans/replit-core.md"
             },
             {
               "metric": "Active background tasks",
               "value": "0",
               "numeric": 0,
               "published": true,
-              "source": "ai",
-              "sourceUrl": "https://docs.replit.com/billing/ai-billing"
+              "source": "core",
+              "sourceUrl": "https://docs.replit.com/billing/plans/replit-core.md"
             }
           ],
-          "checked": "2026-10-30"
+          "checked": "2026-12-06"
         },
         {
           "id": "core",
           "name": "Core",
           "priceUsd": 20,
           "annualMonthlyUsd": 18,
-          "unit": "credits",
           "annualNote": "Billed annually; the pricing page says \"Up to 10% off\" for yearly billing.",
           "perSeat": false,
+          "unit": "credits",
           "limits": [
             {
               "metric": "Free Mode chat",
@@ -2286,23 +2353,23 @@
               "value": "5",
               "numeric": 5,
               "published": true,
-              "source": "ai",
-              "sourceUrl": "https://docs.replit.com/billing/ai-billing"
+              "source": "core",
+              "sourceUrl": "https://docs.replit.com/billing/plans/replit-core.md"
             },
             {
               "metric": "Active background tasks",
               "value": "1",
               "numeric": 1,
               "published": true,
-              "source": "ai",
-              "sourceUrl": "https://docs.replit.com/billing/ai-billing"
+              "source": "core",
+              "sourceUrl": "https://docs.replit.com/billing/plans/replit-core.md"
             },
             {
               "metric": "Published apps",
               "value": "Unlimited",
               "published": true,
-              "source": "ai",
-              "sourceUrl": "https://docs.replit.com/billing/ai-billing"
+              "source": "core",
+              "sourceUrl": "https://docs.replit.com/billing/plans/replit-core.md"
             },
             {
               "metric": "Workspaces",
@@ -2320,17 +2387,17 @@
               "sourceUrl": "https://docs.replit.com/billing/plans/replit-pro"
             }
           ],
-          "checked": "2026-10-30"
+          "checked": "2026-12-06"
         },
         {
           "id": "pro",
           "name": "Pro",
           "priceUsd": 100,
+          "priceNote": "Tiered monthly credits; entry tier shown. Pricing page lists annual per-month tiers $90 / $215 / $425 / $825 / $2,000.",
           "annualMonthlyUsd": 90,
-          "unit": "credits",
-          "priceNote": "Price for the $100-credit tier. Higher tiers bill at $215, $425, $825 and $2,000 a month on annual billing. The fetched text does not show which credit amounts those tiers carry.",
           "annualNote": "Billed annually (\"Save $10\" on the $100 tier).",
           "perSeat": false,
+          "unit": "credits",
           "limits": [
             {
               "metric": "Credits",
@@ -2384,8 +2451,8 @@
               "metric": "Published apps",
               "value": "Unlimited",
               "published": true,
-              "source": "ai",
-              "sourceUrl": "https://docs.replit.com/billing/ai-billing"
+              "source": "core",
+              "sourceUrl": "https://docs.replit.com/billing/plans/replit-core.md"
             },
             {
               "metric": "Per-user fees",
@@ -2395,15 +2462,15 @@
               "sourceUrl": "https://docs.replit.com/billing/plans/replit-pro"
             }
           ],
-          "checked": "2026-10-30"
+          "checked": "2026-12-06"
         },
         {
           "id": "enterprise",
           "name": "Enterprise",
           "priceUsd": null,
+          "priceNote": "Custom; contact sales",
           "annualMonthlyUsd": null,
           "unit": "credits",
-          "priceNote": "Custom; contact sales",
           "limits": [
             {
               "metric": "Credits",
@@ -2427,7 +2494,7 @@
               "sourceUrl": "https://docs.replit.com/features/agent/agent-modes.md"
             }
           ],
-          "checked": "2026-10-30"
+          "checked": "2026-12-06"
         }
       ]
     },
@@ -2438,7 +2505,7 @@
       "kind": "AI app builder",
       "url": "https://lovable.dev",
       "page": "https://getstackversus.com/limits/lovable",
-      "metering": "Credits. Lovable uses one credit balance for building, chatting, hosting/running the built-in backend (Cloud), AI features in deployed apps, and Lovable-managed connectors. Usage-specific grants are used first: a daily chat allowance (temporary pricing through October 31, 2026; no figure published), 5 daily build credits (capped at 30 per calendar month on Free), and monthly grants of 20 Cloud, 4 AI and 1 connector credit on Free, Pro and Business. Pro and Business add monthly plan credits chosen by tier (100 to 10,000 per month); plan credit rate is $0.25 per credit on Pro and $0.50 on Business. Monthly plan credits roll over and expire 2 months after issue on monthly plans (1 month after the annual period ends on annual plans); daily grants expire at end of day; top-up credits ($0.30/credit Pro, $0.60/credit Business) last 12 months. Enterprise has volume-based, contract-set credits with no daily or monthly grants.",
+      "metering": "Credits. Lovable uses one credit balance for building, chatting, Cloud, AI features in deployed apps and Lovable-managed connectors. Usage-specific grants are used first (daily chat allowance, 5 daily build credits, monthly Cloud/AI/connector grants), then general credits. Monthly plan credits roll over and expire 2 months after issue on monthly plans (1 month after the annual period ends on annual plans); top-up credits last 12 months; Enterprise has volume-based contract credits with no daily or monthly grants.",
       "sources": {
         "pricing": {
           "name": "Lovable pricing",
@@ -2474,8 +2541,8 @@
               "value": "Included",
               "window": "day",
               "published": false,
-              "source": "credits",
-              "sourceUrl": "https://docs.lovable.dev/introduction/plans-and-credits"
+              "source": "plans",
+              "sourceUrl": "https://docs.lovable.dev/introduction/subscription-plans"
             },
             {
               "metric": "Daily build credits",
@@ -2483,8 +2550,8 @@
               "window": "day",
               "numeric": 5,
               "published": true,
-              "source": "credits",
-              "sourceUrl": "https://docs.lovable.dev/introduction/plans-and-credits"
+              "source": "plans",
+              "sourceUrl": "https://docs.lovable.dev/introduction/subscription-plans"
             },
             {
               "metric": "Cloud credits",
@@ -2522,7 +2589,7 @@
               "sourceUrl": "https://lovable.dev/pricing"
             }
           ],
-          "checked": "2026-10-30"
+          "checked": "2026-12-06"
         },
         {
           "id": "pro",
@@ -2531,15 +2598,17 @@
           "annualMonthlyUsd": 21,
           "annualNote": "100-credit tier at $250 a year",
           "unit": "credits",
+          "priceNote": "Entry tier (100 credits). Annual billing gives two months free per the plans page, but no annual per-month figure is shown in the saved text.",
           "limits": [
             {
               "metric": "Plan credits",
-              "value": "100 per month at $25; 200 at $50, 400 at $100, 800 at $200, 1,200 at $294, 2,000 at $480, 3,000 at $705, 4,000 at $920, 5,000 at $1,125, 7,500 at $1,688, 10,000 at $2,250",
+              "value": "100 per month at $25; higher tiers up to 10,000 per month (per-tier prices not in saved pages)",
               "window": "month",
               "numeric": 100,
               "published": true,
-              "source": "plans",
-              "sourceUrl": "https://docs.lovable.dev/introduction/subscription-plans"
+              "source": "pricing",
+              "note": "Pro and Business plans come in monthly credit tiers, from 100 to 10,000 credits per month.",
+              "sourceUrl": "https://lovable.dev/pricing"
             },
             {
               "metric": "Daily chat allowance",
@@ -2602,7 +2671,7 @@
               "sourceUrl": "https://docs.lovable.dev/introduction/credit-top-ups.md"
             }
           ],
-          "checked": "2026-10-30"
+          "checked": "2026-12-06"
         },
         {
           "id": "business",
@@ -2611,15 +2680,17 @@
           "annualMonthlyUsd": 42,
           "annualNote": "100-credit tier at $500 a year",
           "unit": "credits",
+          "priceNote": "Entry tier (100 credits).",
           "limits": [
             {
               "metric": "Plan credits",
-              "value": "100 per month at $50; 200 at $100, 400 at $200, 800 at $400, 1,200 at $588, 2,000 at $960, 3,000 at $1,410, 4,000 at $1,840, 5,000 at $2,250, 7,500 at $3,300, 10,000 at $4,300",
+              "value": "100 per month at $50; higher tiers up to 10,000 per month (per-tier prices not in saved pages)",
               "window": "month",
               "numeric": 100,
               "published": true,
-              "source": "plans",
-              "sourceUrl": "https://docs.lovable.dev/introduction/subscription-plans"
+              "source": "pricing",
+              "note": "Pro and Business plans come in monthly credit tiers, from 100 to 10,000 credits per month.",
+              "sourceUrl": "https://lovable.dev/pricing"
             },
             {
               "metric": "Daily chat allowance",
@@ -2682,15 +2753,15 @@
               "sourceUrl": "https://docs.lovable.dev/introduction/credit-top-ups.md"
             }
           ],
-          "checked": "2026-10-30"
+          "checked": "2026-12-06"
         },
         {
           "id": "enterprise",
           "name": "Enterprise",
           "priceUsd": null,
+          "priceNote": "Contact sales",
           "annualMonthlyUsd": null,
           "unit": "credits",
-          "priceNote": "Contact sales",
           "limits": [
             {
               "metric": "Plan credits",
@@ -2707,7 +2778,7 @@
               "sourceUrl": "https://docs.lovable.dev/introduction/subscription-plans"
             }
           ],
-          "checked": "2026-10-30"
+          "checked": "2026-12-06"
         }
       ]
     },
@@ -2718,7 +2789,7 @@
       "kind": "AI app builder",
       "url": "https://v0.app",
       "page": "https://getstackversus.com/limits/v0",
-      "metering": "Usage is measured in tokens and billed as dollar credits at per-model rates listed on the pricing page, in US dollars per one million tokens: v0 Mini $0.20 input / $0.25 cache write / $0.02 cache read / $1.20 output; v0 Pro $2 / $2.50 / $0.20 / $10; v0 Max $5 / $6.25 / $0.50 / $25; v0 Max Fast $10 / $12.50 / $1 / $50. Per the vendor: \"Input tokens are measured based on what you send and output tokens are measured based on what v0 returns. Every time you send a prompt or receive output from v0, it is broken into tokens and measured. Pricing is based on how many of each are processed.\" Plus and Business include $30 of monthly credits per user plus $2 of free daily credits on login per user, and teams can \"Purchase additional credits outside of your monthly usage shared across your team\". The Free plan shows a 7 message/day limit. Prices are in USD and exclude taxes.",
+      "metering": "Usage is measured in tokens and billed as dollar credits at per-model rates (USD per 1M tokens): v0 Mini $0.10 input / $0.125 cache write / $0.01 cache read / $0.50 output (above 272K input tokens: $0.20 / $0.25 / $0.02 / $0.75); v0 Pro $2 / $2.50 / $0.10 / $10; v0 Max $4 / $5 / $0.20 / $20; v0 Max Fast $8 / $10 / $0.40 / $40. Plus and Business include $30 of monthly credits per user plus $2 of free daily credits on login per user; the Free plan has $5 in one-time credits for new users and a 7 message/day limit. Prices in USD, excluding taxes.",
       "sources": {
         "pricing": {
           "name": "v0 plans and pricing",
@@ -2756,24 +2827,25 @@
             },
             {
               "metric": "Included credits",
-              "value": "Not stated on the pricing page; the card lists only \"Free access to v0\"",
-              "published": false,
+              "value": "$5 in one-time credits for new users",
+              "numeric": 5,
+              "published": true,
               "source": "pricing",
               "sourceUrl": "https://v0.app/pricing"
             }
           ],
-          "checked": "2026-10-30"
+          "checked": "2026-12-06"
         },
         {
           "id": "plus",
           "name": "Plus",
           "priceUsd": 30,
+          "priceNote": "Pricing page shows '$30' and '$90' next to Plus without labels; the FAQ states $30/user/month, which is used.",
           "annualMonthlyUsd": null,
+          "annualNote": "No annual pricing shown",
           "perSeat": true,
           "seatNote": "page shows $90 struck through next to the $30 price",
           "unit": "credits",
-          "priceNote": "Page shows $90 struck through next to $30 (rendered as \"$30$90/user/month\"). The page does not say whether $30 is a promotion.",
-          "annualNote": "No annual pricing shown",
           "limits": [
             {
               "metric": "Included credits",
@@ -2808,16 +2880,16 @@
               "sourceUrl": "https://v0.app/pricing"
             }
           ],
-          "checked": "2026-10-30"
+          "checked": "2026-12-06"
         },
         {
           "id": "business",
           "name": "Business",
           "priceUsd": 100,
           "annualMonthlyUsd": null,
+          "annualNote": "No annual pricing shown",
           "perSeat": true,
           "unit": "credits",
-          "annualNote": "No annual pricing shown",
           "limits": [
             {
               "metric": "Included credits",
@@ -2859,15 +2931,15 @@
               "sourceUrl": "https://v0.app/pricing"
             }
           ],
-          "checked": "2026-10-30"
+          "checked": "2026-12-06"
         },
         {
           "id": "enterprise",
           "name": "Enterprise",
           "priceUsd": null,
+          "priceNote": "Custom; contact sales",
           "annualMonthlyUsd": null,
           "unit": "credits",
-          "priceNote": "Custom; contact sales",
           "limits": [
             {
               "metric": "Included credits",
@@ -2905,7 +2977,7 @@
               "sourceUrl": "https://v0.app/pricing"
             }
           ],
-          "checked": "2026-10-30"
+          "checked": "2026-12-06"
         }
       ]
     },
@@ -2916,7 +2988,7 @@
       "kind": "AI app builder",
       "url": "https://bolt.new",
       "page": "https://getstackversus.com/limits/bolt",
-      "metering": "Bolt meters AI usage in tokens; the Help Center says 'Bolt consumes tokens when it reads, thinks about, and builds your project' and most usage comes from syncing project files, so larger projects use more tokens per message. Each plan has a monthly token allocation. Free: 1M tokens/month plus a separate 300K daily cap; free tokens reset on the 1st of each calendar month and do not roll over. Paid plans have no daily limit; tokens reset on the subscription renewal date, and unused tokens roll over and stay valid for two months from the start of the billing cycle in which they were granted (consumed first-in, first-out). Pro and Teams are sold in tiers chosen with a 'Monthly tokens' slider (entry tier 10M tokens); Teams is priced per member and each paid member gets their own allocation (tokens are not shared). Annual plans still grant tokens monthly and are billed up front; the pricing page advertises 'Save up to 28%' and a Help Center billing example lists the Pro 10M annual plan at $216/year. Token reloads are available on the highest monthly Pro tier or any annual Pro plan. Published sites are also metered for hosting bandwidth and web requests (Free 10 GB + 333,333 requests/month with a hard stop; paid 30 GB + 1M requests/month with optional pay-as-you-go). Enterprise has unlimited tokens priced by consumption on a custom annual contract.",
+      "metering": "Bolt meters AI usage in tokens. Free: 300K daily and 1M monthly tokens (daily resets 00:00 UTC, monthly on the 1st, no rollover). Paid plans have no daily limit; unused tokens roll over and stay valid for two months from the start of the billing cycle in which they were granted. Pro and Teams are sold in tiers via a 'Monthly tokens' dropdown (entry tier 10M); Teams is priced per member and tokens are not shared. Token reloads are available on the highest individual monthly Pro plan or any annual Pro plan and do not expire. Hosting: Free 10 GB + 333,333 requests per month (hard limit), paid Pro hosting 30 GB + 1M requests with pay-as-you-go. Lite (Forge, open-source models) is closed to new subscribers.",
       "sources": {
         "pricing": {
           "name": "Bolt pricing",
@@ -3030,19 +3102,19 @@
               "sourceUrl": "https://support.bolt.new/building/upload-files.md"
             }
           ],
-          "checked": "2026-10-30"
+          "checked": "2026-12-06"
         },
         {
           "id": "lite",
           "name": "Lite",
           "priceUsd": 9,
-          "priceNote": "Waitlist-only standalone plan (Bolt Forge open-source models only); not listed on bolt.new/pricing.",
+          "priceNote": "The $9 price is not in any saved page. Lite is no longer open to new subscribers.",
           "annualMonthlyUsd": null,
           "unit": "usage allowance (Forge)",
           "limits": [
             {
               "metric": "Forge usage",
-              "value": "Forge allowance",
+              "value": "Forge allowance; resets to 100% monthly on the Forge renewal date; no amount stated",
               "window": "month",
               "published": false,
               "source": "help_bolt_forge",
@@ -3069,18 +3141,25 @@
               "published": true,
               "source": "help_bolt_forge",
               "sourceUrl": "https://support.bolt.new/account/bolt-forge.md"
+            },
+            {
+              "metric": "Availability",
+              "value": "Closed to new subscribers; Forge available only to existing Lite subscribers",
+              "published": true,
+              "source": "help_bolt_forge",
+              "sourceUrl": "https://support.bolt.new/account/bolt-forge.md"
             }
           ],
-          "checked": "2026-10-30"
+          "checked": "2026-12-06"
         },
         {
           "id": "pro",
           "name": "Pro",
           "priceUsd": 25,
+          "priceNote": "Entry tier (10M tokens). Annual: Help Center example 'Pro 10M annual plan ... $216/year' (= $18/month, derived). Higher tiers e.g. Pro 26M annual $540/year, Pro 100 monthly $100 for 55M tokens.",
           "annualMonthlyUsd": 18,
           "annualNote": "Pricing page: 'Save up to 28%' with no annual amount shown. $18/month derived from Help Center billing example 'Pro 10M annual plan ... for $216/year' (also 'Pro 26M annual plan at $540/year').",
           "unit": "tokens",
-          "priceNote": "Entry tier (10M tokens). Higher tiers chosen via a 'Monthly tokens' slider; Help Center examples cite Pro 50 at $50 (26M tokens) and Pro 100 at $100 (55M tokens). Plus applicable taxes.",
           "limits": [
             {
               "metric": "Tokens",
@@ -3147,17 +3226,17 @@
               "sourceUrl": "https://support.bolt.new/account/tokens.md"
             }
           ],
-          "checked": "2026-10-30"
+          "checked": "2026-12-06"
         },
         {
           "id": "teams",
           "name": "Teams",
           "priceUsd": 30,
+          "priceNote": "Per member, entry tier; higher token tiers selectable via slider. Plus applicable taxes.",
           "annualMonthlyUsd": null,
+          "annualNote": "Yearly toggle advertises up to 28% off; no Teams annual amount found on fetched pages.",
           "perSeat": true,
           "unit": "tokens",
-          "priceNote": "Per member, entry tier; higher token tiers selectable via slider. Plus applicable taxes.",
-          "annualNote": "Yearly toggle advertises up to 28% off; no Teams annual amount found on fetched pages.",
           "limits": [
             {
               "metric": "Tokens",
@@ -3166,6 +3245,7 @@
               "numeric": 10000000,
               "published": true,
               "source": "pricing",
+              "note": "Teams is 'Everything in Pro, plus ...'; per-member allotment and no sharing from the Teams billing help page.",
               "sourceUrl": "https://bolt.new/pricing"
             },
             {
@@ -3217,15 +3297,15 @@
               "sourceUrl": "https://support.bolt.new/building/upload-files.md"
             }
           ],
-          "checked": "2026-10-30"
+          "checked": "2026-12-06"
         },
         {
           "id": "enterprise",
           "name": "Enterprise",
           "priceUsd": null,
+          "priceNote": "Custom annual contract, billed by consumption",
           "annualMonthlyUsd": null,
           "unit": "tokens",
-          "priceNote": "Custom annual contract, billed by consumption",
           "limits": [
             {
               "metric": "Tokens",
@@ -3256,7 +3336,7 @@
               "sourceUrl": "https://bolt.new/pricing"
             }
           ],
-          "checked": "2026-10-30"
+          "checked": "2026-12-06"
         }
       ]
     },
@@ -3317,16 +3397,17 @@
             },
             {
               "metric": "Models",
-              "value": "Open weight models (e.g. Qwen3 Coder Next, DeepSeek 3.2, MiniMax M2.1) and Claude Sonnet 4.5 for users who signed up with social login or AWS Builder ID",
+              "value": "Open-weight models and Claude Sonnet 4.5 for users who signed up with social login or AWS Builder ID",
               "published": true,
               "source": "pricing",
               "sourceUrl": "https://kiro.dev/pricing/"
             },
             {
               "metric": "Rate limits",
-              "value": "Access is subject to rate limits",
+              "value": "Access is subject to limits (no figure stated)",
               "published": false,
               "source": "pricing",
+              "note": "vendor text says 'with limits', not 'rate limits'",
               "sourceUrl": "https://kiro.dev/pricing/"
             },
             {
@@ -3337,17 +3418,17 @@
               "sourceUrl": "https://kiro.dev/docs/billing/add-on-credits/"
             }
           ],
-          "checked": "2026-10-30"
+          "checked": "2026-12-06"
         },
         {
           "id": "pro",
           "name": "Pro",
           "priceUsd": 20,
+          "priceNote": "Per user per month; excludes taxes. AWS GovCloud (US) pricing is approximately 20% higher. Sold for teams from 2 to 500.",
           "annualMonthlyUsd": null,
+          "annualNote": "No annual pricing published on the pricing page.",
           "perSeat": true,
           "unit": "credits",
-          "priceNote": "Per user per month; excludes taxes. AWS GovCloud (US) pricing is approximately 20% higher. Sold for teams from 2 to 500.",
-          "annualNote": "No annual pricing published on the pricing page.",
           "limits": [
             {
               "metric": "Credits",
@@ -3374,23 +3455,23 @@
             },
             {
               "metric": "Models",
-              "value": "Open weight and premium models, including Auto, Claude Sonnet 5 and Claude Opus 5; not all premium models available in all countries/regions",
+              "value": "Open weight and premium models, including Auto and Anthropic Claude Opus 5.5, Opus 5, Sonnet 5.5 and Haiku 5.5; not all premium models available in all countries/regions",
               "published": true,
               "source": "pricing",
               "sourceUrl": "https://kiro.dev/pricing/"
             }
           ],
-          "checked": "2026-10-30"
+          "checked": "2026-12-06"
         },
         {
           "id": "pro-plus",
           "name": "Pro+",
           "priceUsd": 40,
+          "priceNote": "Per user per month; excludes taxes. AWS GovCloud (US) pricing is approximately 20% higher. Sold for teams from 2 to 500.",
           "annualMonthlyUsd": null,
+          "annualNote": "No annual pricing published on the pricing page.",
           "perSeat": true,
           "unit": "credits",
-          "priceNote": "Per user per month; excludes taxes. AWS GovCloud (US) pricing is approximately 20% higher. Sold for teams from 2 to 500.",
-          "annualNote": "No annual pricing published on the pricing page.",
           "limits": [
             {
               "metric": "Credits",
@@ -3417,23 +3498,23 @@
             },
             {
               "metric": "Models",
-              "value": "Open weight and premium models, including Auto, Claude Sonnet 5 and Claude Opus 5; not all premium models available in all countries/regions",
+              "value": "Open weight and premium models, including Auto and Anthropic Claude Opus 5.5, Opus 5, Sonnet 5.5 and Haiku 5.5; not all premium models available in all countries/regions",
               "published": true,
               "source": "pricing",
               "sourceUrl": "https://kiro.dev/pricing/"
             }
           ],
-          "checked": "2026-10-30"
+          "checked": "2026-12-06"
         },
         {
           "id": "pro-max",
           "name": "Pro Max",
           "priceUsd": 100,
+          "priceNote": "Per user per month; excludes taxes. AWS GovCloud (US) pricing is approximately 20% higher. Sold for teams from 2 to 500.",
           "annualMonthlyUsd": null,
+          "annualNote": "No annual pricing published on the pricing page.",
           "perSeat": true,
           "unit": "credits",
-          "priceNote": "Per user per month; excludes taxes. AWS GovCloud (US) pricing is approximately 20% higher. Sold for teams from 2 to 500.",
-          "annualNote": "No annual pricing published on the pricing page.",
           "limits": [
             {
               "metric": "Credits",
@@ -3460,23 +3541,23 @@
             },
             {
               "metric": "Models",
-              "value": "Open weight and premium models, including Auto, Claude Sonnet 5 and Claude Opus 5; not all premium models available in all countries/regions",
+              "value": "Open weight and premium models, including Auto and Anthropic Claude Opus 5.5, Opus 5, Sonnet 5.5 and Haiku 5.5; not all premium models available in all countries/regions",
               "published": true,
               "source": "pricing",
               "sourceUrl": "https://kiro.dev/pricing/"
             }
           ],
-          "checked": "2026-10-30"
+          "checked": "2026-12-06"
         },
         {
           "id": "power",
           "name": "Power",
           "priceUsd": 200,
+          "priceNote": "Per user per month; excludes taxes. AWS GovCloud (US) pricing is approximately 20% higher. Sold for teams from 2 to 500.",
           "annualMonthlyUsd": null,
+          "annualNote": "No annual pricing published on the pricing page.",
           "perSeat": true,
           "unit": "credits",
-          "priceNote": "Per user per month; excludes taxes. AWS GovCloud (US) pricing is approximately 20% higher. Sold for teams from 2 to 500.",
-          "annualNote": "No annual pricing published on the pricing page.",
           "limits": [
             {
               "metric": "Credits",
@@ -3503,23 +3584,23 @@
             },
             {
               "metric": "Models",
-              "value": "Open weight and premium models, including Auto, Claude Sonnet 5 and Claude Opus 5; not all premium models available in all countries/regions",
+              "value": "Open weight and premium models, including Auto and Anthropic Claude Opus 5.5, Opus 5, Sonnet 5.5 and Haiku 5.5; not all premium models available in all countries/regions",
               "published": true,
               "source": "pricing",
               "sourceUrl": "https://kiro.dev/pricing/"
             }
           ],
-          "checked": "2026-10-30"
+          "checked": "2026-12-06"
         },
         {
           "id": "teams",
           "name": "Teams (credit pooling)",
           "priceUsd": 20,
+          "priceNote": "Per seat per month; excludes taxes. For teams of 2 or more; admins buy seats and assign 2 or more seats to each credit pool. Now the default pricing for team and enterprise usage.",
           "annualMonthlyUsd": null,
+          "annualNote": "No annual pricing published on the pricing page.",
           "perSeat": true,
           "unit": "credits",
-          "priceNote": "Per seat per month; excludes taxes. For teams of 2 or more; admins buy seats and assign 2 or more seats to each credit pool. Now the default pricing for team and enterprise usage.",
-          "annualNote": "No annual pricing published on the pricing page.",
           "limits": [
             {
               "metric": "Credits",
@@ -3559,16 +3640,16 @@
               "sourceUrl": "https://kiro.dev/pricing/"
             }
           ],
-          "checked": "2026-11-06"
+          "checked": "2026-12-06"
         },
         {
           "id": "enterprise",
           "name": "Enterprise",
           "priceUsd": null,
-          "annualMonthlyUsd": null,
-          "unit": "credits",
           "priceNote": "Bought and billed through AWS. Credit pooling (the Teams plan, $20 per seat per month) is now the default for team and enterprise usage; existing Enterprise customers on Pro/Pro+/Pro Max/Power subscriptions can keep those tiers and overages. Organizations larger than 500 users or with custom requirements: contact sales.",
+          "annualMonthlyUsd": null,
           "perSeat": true,
+          "unit": "credits",
           "limits": [
             {
               "metric": "Credits",
@@ -3593,7 +3674,7 @@
               "sourceUrl": "https://kiro.dev/pricing/"
             }
           ],
-          "checked": "2026-11-06"
+          "checked": "2026-12-06"
         }
       ]
     },
@@ -3663,41 +3744,36 @@
               "sourceUrl": "https://ampcode.com/pricing"
             },
             {
-              "metric": "Hosted orb rate (a1.tiny, 1 CPU / 2 GB)",
+              "metric": "Hosted orb rate (a1.tiny, 1 / 2 GB)",
               "value": "$0.08/hour",
-              "numeric": 0.08,
               "published": true,
               "source": "orb_sizes",
               "sourceUrl": "https://ampcode.com/docs/orbs/sizes-and-costs"
             },
             {
-              "metric": "Hosted orb rate (a1.small, 2 CPU / 4 GB)",
+              "metric": "Hosted orb rate (a1.small, 2 / 4 GB)",
               "value": "$0.17/hour",
-              "numeric": 0.17,
               "published": true,
               "source": "orb_sizes",
               "sourceUrl": "https://ampcode.com/docs/orbs/sizes-and-costs"
             },
             {
-              "metric": "Hosted orb rate (a1.medium, 4 CPU / 8 GB)",
+              "metric": "Hosted orb rate (a1.medium, 4 / 8 GB)",
               "value": "$0.33/hour",
-              "numeric": 0.33,
               "published": true,
               "source": "orb_sizes",
               "sourceUrl": "https://ampcode.com/docs/orbs/sizes-and-costs"
             },
             {
-              "metric": "Hosted orb rate (a1.large, 8 CPU / 16 GB)",
+              "metric": "Hosted orb rate (a1.large, 8 / 16 GB)",
               "value": "$0.66/hour",
-              "numeric": 0.66,
               "published": true,
               "source": "orb_sizes",
               "sourceUrl": "https://ampcode.com/docs/orbs/sizes-and-costs"
             },
             {
-              "metric": "Hosted orb rate (a1.xxlarge, 16 CPU / 32 GB)",
+              "metric": "Hosted orb rate (a1.xxlarge, 16 / 32 GB)",
               "value": "$1.32/hour",
-              "numeric": 1.32,
               "published": true,
               "source": "orb_sizes",
               "sourceUrl": "https://ampcode.com/docs/orbs/sizes-and-costs"
@@ -3706,8 +3782,8 @@
               "metric": "Self-hosted orbs",
               "value": "Unlimited, free",
               "published": true,
-              "source": "pricing",
-              "sourceUrl": "https://ampcode.com/pricing"
+              "source": "orb_sizes",
+              "sourceUrl": "https://ampcode.com/docs/orbs/sizes-and-costs"
             },
             {
               "metric": "Model tokens",
@@ -3722,9 +3798,18 @@
               "published": true,
               "source": "docs_pricing",
               "sourceUrl": "https://ampcode.com/docs/pricing"
+            },
+            {
+              "metric": "Uploads",
+              "value": "1 GiB a day and 3 GiB a month",
+              "numeric": 3,
+              "published": true,
+              "source": "pricing",
+              "note": "new in this check",
+              "sourceUrl": "https://ampcode.com/pricing"
             }
           ],
-          "checked": "2026-10-30"
+          "checked": "2026-12-06"
         },
         {
           "id": "megawatt",
@@ -3744,11 +3829,13 @@
             },
             {
               "metric": "Included agent (model) usage",
-              "value": "Paid tiers include agent usage; amount not stated",
+              "value": "$20 of Amp credits each month",
               "window": "month",
-              "published": false,
-              "source": "docs_pricing",
-              "sourceUrl": "https://ampcode.com/docs/pricing"
+              "numeric": 20,
+              "published": true,
+              "source": "pricing",
+              "note": "now a stated figure",
+              "sourceUrl": "https://ampcode.com/pricing"
             },
             {
               "metric": "Default orb size (personal projects)",
@@ -3761,8 +3848,8 @@
               "metric": "Self-hosted orbs",
               "value": "Unlimited, free",
               "published": true,
-              "source": "pricing",
-              "sourceUrl": "https://ampcode.com/pricing"
+              "source": "orb_sizes",
+              "sourceUrl": "https://ampcode.com/docs/orbs/sizes-and-costs"
             },
             {
               "metric": "Model tokens",
@@ -3770,9 +3857,38 @@
               "published": true,
               "source": "pricing",
               "sourceUrl": "https://ampcode.com/pricing"
+            },
+            {
+              "metric": "Uploads",
+              "value": "30 GiB a day and 100 GiB a month",
+              "numeric": 100,
+              "published": true,
+              "source": "pricing",
+              "note": "new in this check",
+              "sourceUrl": "https://ampcode.com/pricing"
             }
           ],
-          "checked": "2026-10-30"
+          "checked": "2026-12-06"
+        },
+        {
+          "id": "megawatt-50",
+          "name": "Individual Megawatt 50",
+          "priceUsd": 50,
+          "annualMonthlyUsd": null,
+          "unit": "orb minutes + credits",
+          "limits": [
+            {
+              "metric": "Included usage multiple",
+              "value": "2.5 times Megawatt's included agent and orb usage",
+              "window": "month",
+              "numeric": 2.5,
+              "published": true,
+              "source": "docs_pricing",
+              "note": "exact minutes/credits not stated; not listed for new signups, selectable once signed in",
+              "sourceUrl": "https://ampcode.com/docs/pricing"
+            }
+          ],
+          "checked": "2026-12-06"
         },
         {
           "id": "megawatt-edu",
@@ -3799,7 +3915,7 @@
               "sourceUrl": "https://ampcode.com/news/edu-discount"
             }
           ],
-          "checked": "2026-10-30"
+          "checked": "2026-12-06"
         },
         {
           "id": "gigawatt",
@@ -3807,6 +3923,7 @@
           "priceUsd": 200,
           "annualMonthlyUsd": null,
           "unit": "orb minutes",
+          "priceNote": "Gigawatt $200/month not shown in saved pages; old price kept",
           "limits": [
             {
               "metric": "Hosted orb minutes",
@@ -3819,16 +3936,17 @@
             },
             {
               "metric": "Included agent (model) usage",
-              "value": "Paid tiers include agent usage; amount not stated",
+              "value": "$200 of Amp credits each month",
               "window": "month",
-              "published": false,
-              "source": "docs_pricing",
-              "sourceUrl": "https://ampcode.com/docs/pricing"
+              "numeric": 200,
+              "published": true,
+              "source": "pricing",
+              "note": "now a stated figure",
+              "sourceUrl": "https://ampcode.com/pricing"
             },
             {
               "metric": "a1.3xlarge orb access (16 CPU / 44 GB, $2.13/hour)",
               "value": "Available only to Gigawatt and Enterprise",
-              "numeric": 2.13,
               "published": true,
               "source": "orb_sizes",
               "sourceUrl": "https://ampcode.com/docs/orbs/sizes-and-costs"
@@ -3846,9 +3964,18 @@
               "published": true,
               "source": "pricing",
               "sourceUrl": "https://ampcode.com/pricing"
+            },
+            {
+              "metric": "Uploads",
+              "value": "30 GiB a day and 100 GiB a month",
+              "numeric": 100,
+              "published": true,
+              "source": "pricing",
+              "note": "new in this check",
+              "sourceUrl": "https://ampcode.com/pricing"
             }
           ],
-          "checked": "2026-10-30"
+          "checked": "2026-12-06"
         },
         {
           "id": "teams",
@@ -3867,17 +3994,17 @@
             },
             {
               "metric": "Hosted orb minutes",
-              "value": "Shared billing and pooled credits; Hobby members use pooled workspace credits for orbs pay-as-you-go",
+              "value": "Shared billing and pooled credits; orbs and credits billed per member",
               "published": true,
-              "source": "pricing",
-              "sourceUrl": "https://ampcode.com/pricing"
+              "source": "docs_pricing",
+              "sourceUrl": "https://ampcode.com/docs/pricing"
             },
             {
               "metric": "SAML/OIDC SSO",
               "value": "Free for the whole workspace if at least one member is on a paid tier",
               "published": true,
-              "source": "free_agent",
-              "sourceUrl": "https://ampcode.com/news/free-agent"
+              "source": "pricing",
+              "sourceUrl": "https://ampcode.com/pricing"
             },
             {
               "metric": "Self-hosted orbs",
@@ -3888,28 +4015,28 @@
             },
             {
               "metric": "Model tokens",
-              "value": "No Amp token fees or limits; shared BYOK & model routing",
+              "value": "No Amp token fees or limits (bring your own subscription or keys)",
               "published": true,
               "source": "pricing",
               "sourceUrl": "https://ampcode.com/pricing"
             }
           ],
-          "checked": "2026-10-30"
+          "checked": "2026-12-06"
         },
         {
           "id": "enterprise",
           "name": "Enterprise",
           "priceUsd": null,
+          "priceNote": "Custom",
           "annualMonthlyUsd": null,
           "unit": "pooled credits",
-          "priceNote": "Custom",
           "limits": [
             {
               "metric": "Hosted orb minutes",
-              "value": "Pooled credits only, no paid user seats; higher quotas and rate limits, figures not stated",
+              "value": "Custom rates; higher resource quotas and rate limits, figures not stated",
               "published": false,
-              "source": "pricing",
-              "sourceUrl": "https://ampcode.com/pricing"
+              "source": "docs_pricing",
+              "sourceUrl": "https://ampcode.com/docs/pricing"
             },
             {
               "metric": "Seats",
@@ -3920,24 +4047,24 @@
             },
             {
               "metric": "Self-hosted orbs",
-              "value": "100% of standard price, billed by the minute while connected to a thread (free until October 29, 2026); volume discounts available",
+              "value": "100% of standard price, billed by the minute while connected to a thread; volume discounts available",
               "published": true,
               "source": "orb_sizes",
               "sourceUrl": "https://ampcode.com/docs/orbs/sizes-and-costs"
             },
             {
               "metric": "Self-hosted orb standard price (custom sizes)",
-              "value": "CPUs × $0.0504/hour + GB memory × $0.0162/hour",
+              "value": "CPUs x $0.0504/hour + GB memory x $0.0162/hour",
               "published": true,
               "source": "orb_sizes",
               "sourceUrl": "https://ampcode.com/docs/orbs/sizes-and-costs"
             },
             {
               "metric": "Model tokens",
-              "value": "Exception to no BYOK token fees or limits; Enterprise terms not stated",
+              "value": "Exception to no BYOK token fees or limits; custom rates apply to own keys",
               "published": false,
-              "source": "free_agent",
-              "sourceUrl": "https://ampcode.com/news/free-agent"
+              "source": "pricing",
+              "sourceUrl": "https://ampcode.com/pricing"
             },
             {
               "metric": "Hosted orb pricing",
@@ -3947,7 +4074,7 @@
               "sourceUrl": "https://ampcode.com/docs/orbs/sizes-and-costs"
             }
           ],
-          "checked": "2026-10-30"
+          "checked": "2026-12-06"
         }
       ]
     },
@@ -3980,8 +4107,8 @@
           "priceUsd": 20,
           "priceNote": "$20/month flat, no per-seat charge",
           "annualMonthlyUsd": null,
-          "unit": "usage dollars",
           "perSeat": false,
+          "unit": "usage dollars",
           "limits": [
             {
               "metric": "Included usage",
@@ -3995,7 +4122,6 @@
             {
               "metric": "Seats",
               "value": "Up to 50",
-              "numeric": 50,
               "published": true,
               "source": "pricing",
               "sourceUrl": "https://www.augmentcode.com/pricing"
@@ -4025,13 +4151,12 @@
             {
               "metric": "Top-up validity",
               "value": "12 months after purchase",
-              "numeric": 12,
               "published": true,
               "source": "pricing",
               "sourceUrl": "https://www.augmentcode.com/pricing"
             }
           ],
-          "checked": "2026-10-30"
+          "checked": "2026-12-06"
         },
         {
           "id": "business",
@@ -4039,8 +4164,8 @@
           "priceUsd": 100,
           "priceNote": "$100/month flat, no per-seat charge",
           "annualMonthlyUsd": null,
-          "unit": "usage dollars",
           "perSeat": false,
+          "unit": "usage dollars",
           "limits": [
             {
               "metric": "Included usage",
@@ -4054,7 +4179,6 @@
             {
               "metric": "Seats",
               "value": "Up to 50",
-              "numeric": 50,
               "published": true,
               "source": "pricing",
               "sourceUrl": "https://www.augmentcode.com/pricing"
@@ -4084,21 +4208,20 @@
             {
               "metric": "Top-up validity",
               "value": "12 months after purchase",
-              "numeric": 12,
               "published": true,
               "source": "pricing",
               "sourceUrl": "https://www.augmentcode.com/pricing"
             }
           ],
-          "checked": "2026-10-30"
+          "checked": "2026-12-06"
         },
         {
           "id": "enterprise",
           "name": "Enterprise",
           "priceUsd": null,
+          "priceNote": "Custom; contact sales. Custom user pricing and volume-based annual discounts.",
           "annualMonthlyUsd": null,
           "unit": "usage dollars",
-          "priceNote": "Custom; contact sales. Custom user pricing and volume-based annual discounts.",
           "limits": [
             {
               "metric": "Included usage",
@@ -4129,7 +4252,7 @@
               "sourceUrl": "https://www.augmentcode.com/pricing"
             }
           ],
-          "checked": "2026-10-30"
+          "checked": "2026-12-06"
         }
       ]
     }

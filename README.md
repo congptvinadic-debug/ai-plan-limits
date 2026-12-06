@@ -15,16 +15,16 @@ The data is maintained at **[getstackversus.com/limits](https://getstackversus.c
 | Cursor | Cursor (bundled with X Premium and Grok) | Free, Plus $8, Premium $30, Super $100, Ultra $200, Teams $30, Enterprise (custom) | [cursor](https://getstackversus.com/limits/cursor) |
 | GitHub Copilot | GitHub (Microsoft) | Free, Student free, Pro $10, Pro+ $39, Max $100, Business $19, Enterprise $39, Copilot access $10 | [github-copilot](https://getstackversus.com/limits/github-copilot) |
 | Google AI (Gemini, Antigravity) | Google | Free, AI Plus $4.99, AI Pro $19.99, AI Ultra 5x $99.99, AI Ultra 20x $199.99 | [google-ai](https://getstackversus.com/limits/google-ai) |
-| Devin (Windsurf) | Cognition | Free, Pro $20, Max $200, Teams $40, Enterprise (custom) | [devin](https://getstackversus.com/limits/devin) |
+| Devin (Windsurf) | Cognition | Free, Pro $20, Max $200, Teams $80, Enterprise (custom) | [devin](https://getstackversus.com/limits/devin) |
 | Replit | Replit | Starter free, Core $20, Pro $100, Enterprise (custom) | [replit](https://getstackversus.com/limits/replit) |
 | Lovable | Lovable | Free, Pro $25, Business $50, Enterprise (custom) | [lovable](https://getstackversus.com/limits/lovable) |
 | v0 | Vercel | Free, Plus $30, Business $100, Enterprise (custom) | [v0](https://getstackversus.com/limits/v0) |
 | Bolt | StackBlitz | Free, Lite $9, Pro $25, Teams $30, Enterprise (custom) | [bolt](https://getstackversus.com/limits/bolt) |
 | Kiro | Amazon Web Services | Free, Pro $20, Pro+ $40, Pro Max $100, Power $200, Teams (credit pooling) $20, Enterprise (custom) | [kiro](https://getstackversus.com/limits/kiro) |
-| Amp | Sourcegraph | Hobby free, Individual Megawatt $20, Education (Megawatt at 50% off) $10, Individual Gigawatt $200, Teams free, Enterprise (custom) | [amp](https://getstackversus.com/limits/amp) |
+| Amp | Sourcegraph | Hobby free, Individual Megawatt $20, Individual Megawatt 50 $50, Education (Megawatt at 50% off) $10, Individual Gigawatt $200, Teams free, Enterprise (custom) | [amp](https://getstackversus.com/limits/amp) |
 | Augment Code | Augment | Standard $20, Business $100, Enterprise (custom) | [augment](https://getstackversus.com/limits/augment) |
 
-Data checked up to **2026-11-06**.
+Data checked up to **2026-12-06**.
 <!-- table:end -->
 
 ## Files
